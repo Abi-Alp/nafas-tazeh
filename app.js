@@ -44,16 +44,31 @@ function windowNow(now=new Date()){
 }
 const hms=s=>faDigits(`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`);
 
+const R=124;
+const polar=min=>{const a=min/1440*2*Math.PI;return[(150+R*Math.sin(a)).toFixed(2),(150-R*Math.cos(a)).toFixed(2)]};
+function drawArc(){
+  const m=t=>{const[h,i]=t.split(':').map(Number);return h*60+i},a=m(state.settings.start),b=m(state.settings.end),len=(b-a+1440)%1440;
+  $('banArc').setAttribute('d',len?`M${polar(a)}A${R} ${R} 0 ${len>720?1:0} 1 ${polar(a+len)}`:'');
+}
+
 function tickWindow(){
   const now=new Date(),w=windowNow(now);
   const left=Math.max(0,Math.ceil((w.to-now)/1000)),pct=Math.min(100,(now-w.from)/(w.to-w.from)*100);
-  $('windowCard').classList.toggle('ban',w.ban);
+  document.body.classList.toggle('ban',w.ban);
+  drawArc();
+  $('nowDot').setAttribute('transform',`rotate(${(now.getHours()*60+now.getMinutes())/4} 150 150)`);
   $('winBadge').textContent=w.ban?'تایم ممنوع':'تایم آزاد';
   $('winTimer').textContent=hms(left);
   $('winInfo').textContent=(w.ban?'تا پایان ممنوعیت، ساعت ':'تا شروع ممنوعیت، ساعت ')+faDigits(`${pad(w.to.getHours())}:${pad(w.to.getMinutes())}`);
   if(state.settings.start===state.settings.end)$('winInfo').textContent='ممنوعیتی تنظیم نشده (شروع و پایان یکسان است)';
   $('winBar').style.width=pct+'%';
   $('winPct').textContent=fa(Math.floor(pct))+'٪ از این بازه گذشته';
+}
+
+for(let i=0;i<24;i++){
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  for(const[k,v]of Object.entries({x1:150,x2:150,y1:i%6?48:45,y2:52,transform:`rotate(${i*15} 150 150)`}))l.setAttribute(k,v);
+  if(i%6)$('ticks').append(l);
 }
 
 /* جمله‌ها */
@@ -73,6 +88,9 @@ function render(){
   $('limitBar').style.width=(s.limit?Math.min(100,c/s.limit*100):(c?100:0))+'%';
   $('limitBar').style.background=c>=s.limit?'var(--bad)':'';
   $('limitMsg').textContent=c>s.limit?`${fa(c-s.limit)} نخ بیشتر از سقف. فردا فرصت تازه‌ای است.`:c===s.limit?'به سقف امروز رسیدی.':`${fa(s.limit-c)} نخ تا سقف مانده`;
+  const many=Math.max(s.limit,c)>30;
+  $('slots').hidden=many;$('limitWrap').hidden=!many;
+  $('slots').replaceChildren(...Array.from({length:many?0:Math.max(s.limit,c)},(_,i)=>el('i',null,{className:(i<c?'used':'')+(i>=s.limit?' over':'')})));
   $('saveToday').textContent=fa(saving(c));
   $('saveTotal').textContent=$('repTotal').textContent=fa(total());
   $('repDays').textContent=fa(Object.keys(state.history).length+1);
@@ -134,7 +152,7 @@ function startTimer(min){
   clearInterval(timer);timerLen=min*60;timerStart=Date.now();timer=setInterval(tickTimer,200);tickTimer();
 }
 function stopTimer(msg){
-  clearInterval(timer);timer=null;$('craveTime').textContent=mmss(timerLen);$('boxText').textContent=msg||'آماده';$('boxOrb').style.transform='scale(.55)';
+  clearInterval(timer);timer=null;$('craveTime').textContent=mmss(timerLen);$('boxText').textContent=msg||'آماده';$('boxOrb').style.transform='scale(.55)';$('boxDot').style.opacity=0;
 }
 function tickTimer(){
   const e=Math.floor((Date.now()-timerStart)/1000),left=timerLen-e;
@@ -143,6 +161,8 @@ function tickTimer(){
   $('craveTime').textContent=mmss(left);
   $('boxText').textContent=['دم','حبس','بازدم','مکث'][phase]+' '+fa(4-e%4);
   $('boxOrb').style.transform=phase<2?'scale(1)':'scale(.55)';
+  const f=((Date.now()-timerStart)/4000)%1,[x,y]=[[0,1-f],[f,0],[1,f],[1-f,1]][Math.floor((Date.now()-timerStart)/4000)%4];
+  $('boxDot').style.cssText=`left:${x*100}%;top:${y*100}%;opacity:1`;
 }
 
 const ALTS=['خسته‌ای؟ ۲ دقیقه بایست، شانه‌ها و گردن را آرام بکش.','تمرکزت رفت؟ یک لیوان آب خنک بنوش و پنجره را باز کن.','یک خلاصهٔ سه‌خطی از آنچه همین حالا خواندی بنویس.','چشم‌ها را ۲۰ ثانیه به نقطه‌ای دور بدوز و پلک بزن.','خیار یا هویج خردشده کنار دستت بگذار.','۲۵ دقیقه درس، ۵ دقیقه قدم زدن؛ بدون رفتن سراغ پاکت.','صورتت را با آب بشوی و مسواک بزن.','اگر خوابت می‌آید، ۱۵ دقیقه چرت کوتاه بزن.'];
