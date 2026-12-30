@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نفس تازه</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نفس تازه">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash">
+  <button id="skip" class="ghost">رد کردن</button>
+  <h1>نفس تازه</h1>
+  <div class="orb-wrap"><div class="orb"></div></div>
+  <div class="count" id="splashCount">۱۰</div>
+  <blockquote><p id="splashQuote"></p><cite id="splashSrc"></cite></blockquote>
+  <div class="bar"><i id="splashBar"></i></div>
+</div>
+
+<header><strong>نفس تازه</strong><span id="dateLabel"></span></header>
+
+<main>
+<section id="tab-today" class="tab active">
+  <div class="card center" id="windowCard">
+    <span class="badge" id="winBadge"></span>
+    <div class="timer" id="winTimer">--:--:--</div>
+    <div class="muted" id="winInfo"></div>
+    <div class="bar"><i id="winBar"></i></div>
+    <div class="muted small" id="winPct"></div>
+  </div>
+  <div class="card"><h2>پیام امروز</h2><blockquote><p id="todayQuote"></p><cite id="todaySrc"></cite></blockquote></div>
+  <div class="card center">
+    <h2>ردیاب کاهش تدریجی</h2>
+    <div class="big"><span id="count">۰</span> <small>از <span id="limit"></span> نخ مجاز</small></div>
+    <div class="bar"><i id="limitBar"></i></div>
+    <div class="muted small" id="limitMsg"></div>
+    <button id="add" class="primary wide">+ ثبت یک نخ</button>
+    <div class="row">
+      <button id="minus">کاهش (۱-)</button>
+      <button id="craveBtn" class="warn">وسوسه شدم (کمک فوری)</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card center"><h2>پس‌انداز امروز</h2><div class="money" id="saveToday"></div><small>تومان</small></div>
+    <div class="card center"><h2>پس‌انداز کل انباشته</h2><div class="money" id="saveTotal"></div><small>تومان</small></div>
+  </div>
+</section>
+
+<section id="tab-check" class="tab">
+  <div class="card">
+    <h2>چک‌لیست امروز <span class="muted small" id="checkSum"></span></h2>
+    <ul id="checkList"></ul>
+    <form id="addForm" class="row"><input id="newItem" placeholder="مورد جدید…" maxlength="120" autocomplete="off"><button class="primary">افزودن</button></form>
+    <p class="muted small">تیک‌ها هر روز از نو شروع می‌شوند.</p>
+  </div>
+  <div class="card note">
+    <h2>یادآوری دربارهٔ وارنیکلین</h2>
+    <p class="small">دوز را طبق نسخهٔ پزشک مصرف کنید. قرص را بعد از غذا و با یک لیوان پر آب بخورید. اگر تغییر خلق، افسردگی، بی‌قراری شدید یا فکر آسیب به خود پیدا شد، مصرف را قطع کنید و فوراً با پزشک یا اورژانس (۱۱۵) تماس بگیرید. تشنج، تورم صورت یا گلو، واکنش شدید پوستی و درد قفسهٔ سینه هم مراجعهٔ فوری می‌خواهد.</p>
+  </div>
+</section>
+
+<section id="tab-crave" class="tab">
+  <div class="card center">
+    <h2>وسوسه موج است؛ می‌آید و می‌رود</h2>
+    <div class="timer" id="craveTime">۰۳:۰۰</div>
+    <div class="row"><button data-min="3" class="primary">تایمر ۳ دقیقه</button><button data-min="5">تایمر ۵ دقیقه</button></div>
+    <button id="stopTimer" class="ghost">توقف</button>
+    <div class="box-wrap"><div id="boxOrb"></div><div id="boxText">آماده</div></div>
+    <div class="muted small">تنفس جعبه‌ای: دم ۴، حبس ۴، بازدم ۴، مکث ۴ ثانیه. اگر سرگیجه گرفتید، عادی نفس بکشید.</div>
+  </div>
+  <div class="card">
+    <h2>جایگزین سریع هنگام درس و خستگی</h2>
+    <p id="altText" class="alt"></p>
+    <button id="altNext" class="wide">یک پیشنهاد دیگر</button>
+  </div>
+</section>
+
+<section id="tab-report" class="tab">
+  <div class="grid">
+    <div class="card center"><h2>پس‌انداز کل</h2><div class="money" id="repTotal"></div><small>تومان</small></div>
+    <div class="card center"><h2>روزهای ثبت‌شده</h2><div class="money" id="repDays"></div><small>روز (با امروز)</small></div>
+  </div>
+  <div class="card">
+    <h2>تاریخچهٔ روزهای گذشته</h2>
+    <table><thead><tr><th>تاریخ</th><th>نخ</th><th>سقف</th><th>پس‌انداز (تومان)</th></tr></thead><tbody id="histBody"></tbody></table>
+    <p class="muted small">روزهایی که برنامه اصلاً باز نشده ثبت نمی‌شوند تا پس‌انداز غیرواقعی حساب نشود.</p>
+  </div>
+</section>
+
+<section id="tab-settings" class="tab">
+  <form class="card" id="setForm">
+    <h2>تنظیمات</h2>
+    <label>شروع تایم ممنوع<input type="time" id="sStart" required></label>
+    <label>پایان تایم ممنوع<input type="time" id="sEnd" required></label>
+    <label>سقف مجاز روزانه (نخ)<input id="sLimit" inputmode="numeric" required></label>
+    <label>مصرف روزانه قبل از ترک (نخ)<input id="sBase" inputmode="numeric" required></label>
+    <label>هزینهٔ هر نخ (تومان)<input id="sPrice" inputmode="numeric" required></label>
+    <label>جمله‌های دلخواه من (هر خط یک جمله)<textarea id="sQuotes" rows="4" placeholder="مثلاً بیتی از شهریار"></textarea></label>
+    <button class="primary wide">ذخیرهٔ تنظیمات</button>
+  </form>
+  <button id="wipe" class="danger wide">پاک کردن همهٔ داده‌ها</button>
+</section>
+</main>
+
+<nav>
+  <button data-tab="today" class="active"><b>◉</b>امروز</button>
+  <button data-tab="check"><b>☑</b>چک‌لیست</button>
+  <button data-tab="crave"><b>≋</b>وسوسه</button>
+  <button data-tab="report"><b>▤</b>گزارش</button>
+  <button data-tab="settings"><b>⚙</b>تنظیمات</button>
+</nav>
+
+<div id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h2 id="mTitle"></h2><div id="mBody"></div><div id="mActions"></div>
+</div></div>
+<div id="toast" role="status"></div>
+<script src="quotes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
