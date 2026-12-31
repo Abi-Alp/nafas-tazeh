@@ -93,8 +93,8 @@ nav button{flex:1;background:none;border:0;border-radius:20px;color:var(--muted)
 nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.active{color:var(--mint);background:#6fe3c41c}
 
-#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 38%,#3b3178,#0c1027 72%);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:64px 24px 24px;text-align:center;overflow:auto}
-#skip{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px}
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 38%,#3b3178,#0c1027 72%);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:24px 24px calc(104px + env(safe-area-inset-bottom));text-align:center;overflow:auto}
+#skip{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(calc(100% - 48px),300px);background:#ffffff14;border-color:var(--line)}
 .orb-wrap{width:240px;height:240px;display:grid;place-items:center;flex:none}
 .orb-wrap>*{grid-area:1/1}
 .orb{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#6fe3c4 40%,#8b7cf6 85%);box-shadow:0 0 70px 18px #6fe3c455;animation:breathe 8s ease-in-out infinite}
@@ -113,3 +113,4 @@ nav button.active{color:var(--mint);background:#6fe3c41c}
 #toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#fff;color:var(--deep);padding:6px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;width:max-content;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.orb,.ring,.sheet{animation:none}#boxOrb{transition:none}}
+@media (max-height:760px){.orb-wrap{width:150px;height:150px;zoom:.9}.orb{width:84px;height:84px}.ring{width:110px;height:110px}.r2{width:126px;height:126px}#splash h1{font-size:30px}#splash blockquote p{font-size:19px}#splash{gap:6px}}

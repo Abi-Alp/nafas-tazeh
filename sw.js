@@ -1,5 +1,5 @@
 /* بعد از هر تغییر در فایل‌ها، شمارهٔ نسخه را بالا ببرید */
-const CACHE='nafas-tazeh-2';
+const CACHE='nafas-tazeh-3';
 const CORE=['./','index.html','style.css','quotes.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{
   await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
